@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>MyMarket — Каталог</title>
+</head>
+<body class="bg-gray-50 text-gray-900 flex flex-col min-h-screen">
+    <header class="bg-white border-b sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="/" class="text-2xl font-bold text-indigo-600">AutoMarket</a>
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#" class="text-sm font-medium text-gray-600 hover:text-indigo-600">Каталог</a>
+                <a href="about" class="text-sm font-medium text-gray-600 hover:text-indigo-600">О нас</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                {% if user.is_authenticated %}
+                    <span class="text-sm text-gray-600 font-medium italic">Привет, {{ user.username }}!</span>
+                    <a href="{% url 'logout' %}" class="text-sm text-red-500 font-semibold">Выйти</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="text-sm font-semibold text-gray-600">Вход</a>
+                    <a href="{% url 'register' %}" class="bg-indigo-600 text-white px-4 py-2 rounded-xl text-sm font-bold shadow-sm">Регистрация</a>
+                {% endif %}
+                <a href="/admin/" class="bg-gray-100 text-gray-700 px-3 py-2 rounded-lg text-xs hover:bg-gray-200">Админ</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-10 flex-grow">
+        <h2 class="text-3xl font-extrabold mb-10">Актуальные товары</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {% for item in products %}
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg transition-all flex flex-col group">
+                <div class="h-52 overflow-hidden bg-gray-100">
+                    <img src="{{ item.image_url|default:'https://via.placeholder.com/400x300' }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-bold text-gray-800 flex-grow">{{ item.title }}</h3>
+                    <div class="mt-8 flex justify-between items-center">
+                        <span class="text-2xl font-black text-indigo-600">{{ item.price }} ₽</span>
+                        <a href="{% url 'seller_info' %}" class="bg-indigo-600 text-white px-6 py-2.5 rounded-xl text-sm font-bold hover:bg-indigo-700 transition active:scale-95 shadow-md shadow-indigo-100">Купить</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>Товаров пока нет.</p>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>
